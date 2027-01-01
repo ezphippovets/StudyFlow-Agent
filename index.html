@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f0">
+  <title>StudyFlow Agent — учебный помощник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">S</span> StudyFlow Agent</div>
+      <p class="eyebrow">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+      <nav aria-label="Разделы">
+        <button class="nav active" data-view="all"><span>◫</span> Обзор</button>
+        <button class="nav" data-view="todo"><span>☷</span> Задачи</button>
+        <button class="nav" data-view="done"><span>✓</span> Выполнено</button>
+      </nav>
+      <div class="side-note"><span class="spark">✦</span><strong>Маленькие шаги</strong><p>Регулярность помогает учиться эффективнее.</p></div>
+    </aside>
+    <main>
+      <header class="top"><div><p class="eyebrow" id="date"></p><h1>Учебный обзор</h1><p class="muted">Все задачи и фокус в одном месте.</p></div><button class="primary" id="add">＋ Новая задача</button></header>
+      <section class="agent panel">
+        <div class="agent-heading"><span class="agent-icon">✦</span><div><p class="eyebrow">ЛОКАЛЬНЫЙ АГЕНТ</p><h2>Планировщик целей</h2></div></div>
+        <p class="muted">Опиши цель и доступное время. Агент разобьёт её на шаги и предложит план.</p>
+        <form id="goal-form"><label>Учебная цель<input id="goal" required maxlength="90" placeholder="Подготовиться к экзамену по физике"></label>
+          <label>Дней<input id="days" type="number" min="1" max="14" value="5" required></label>
+          <button class="primary" type="submit">Создать план ✦</button></form>
+        <div id="proposal" hidden><div id="plan"></div><button class="primary" id="accept">Добавить задачи</button><button class="secondary" id="dismiss">Закрыть</button></div>
+        <p id="agent-status" role="status"></p>
+      </section>
+      <section class="hero" aria-label="Прогресс">
+        <div><p class="eyebrow">ТВОЙ ПРОГРЕСС</p><h2 id="progress-title">Начнём обучение</h2><p id="progress-text"></p><div class="track"><div id="bar"></div></div></div>
+        <div class="ring" id="ring"><span id="percent">0%</span></div>
+      </section>
+      <div class="stats"><div class="stat"><span class="stat-icon mint">☷</span><div><small>Всего задач</small><strong id="total">0</strong></div></div><div class="stat"><span class="stat-icon peach">✓</span><div><small>Выполнено</small><strong id="completed">0</strong></div></div><div class="stat"><span class="stat-icon lilac">◷</span><div><small>Осталось</small><strong id="remaining">0</strong></div></div></div>
+      <div class="columns">
+        <section class="panel tasks"><div class="section-head"><h2 id="list-title">Список задач</h2><select id="filter" aria-label="Предмет"><option value="all">Все предметы</option></select></div><div id="task-list"></div></section>
+        <section class="panel focus"><p class="eyebrow">РЕЖИМ ФОКУСА</p><h2>Таймер</h2><div class="clock" id="clock" role="timer">25:00</div><p class="muted">Сосредоточься на одной задаче.</p><div class="timer-actions"><button class="primary" id="start">Старт</button><button class="secondary" id="reset">Сброс</button></div><label class="duration">Длительность <select id="duration"><option value="25">25 мин</option><option value="15">15 мин</option><option value="5">5 мин</option></select></label><p id="timer-status" aria-live="polite"></p></section>
+      </div>
+      <footer>StudyFlow · Данные хранятся в этом браузере</footer>
+    </main>
+  </div>
+  <dialog id="dialog"><form id="task-form"><h2>Новая задача</h2><label>Название<input id="title" required maxlength="100" placeholder="Например, прочитать главу"></label><label>Предмет<input id="subject" required maxlength="40" placeholder="Например, физика"></label><label>Срок<input id="due" type="date" required></label><div class="dialog-actions"><button type="button" class="secondary" id="cancel">Отмена</button><button class="primary" type="submit">Добавить</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
